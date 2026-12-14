@@ -78,18 +78,12 @@ def test_ask(monkeypatch):
     assert llm.ask(PARTS, [], "World Cup?")[1] == []
 
 
-def test_groq_is_the_backup(monkeypatch):
-    def broken(*args):
-        raise QuizlyError("Gemini is busy.")
-
-    monkeypatch.setenv("GEMINI_API_KEY", "x")
+def test_call_needs_a_key_and_a_short_file(monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "")
+    with pytest.raises(QuizlyError, match="No API key"):
+        llm._call("s", "p")
     monkeypatch.setenv("GROQ_API_KEY", "x")
-    monkeypatch.setattr(llm, "_groq", lambda *args: "from groq")
-    monkeypatch.setattr(llm, "_gemini", lambda *args: "from gemini")
-    assert llm._call("s", "p") == "from gemini"
-    monkeypatch.setattr(llm, "_gemini", broken)
-    assert llm._call("s", "p") == "from groq"
-    with pytest.raises(QuizlyError, match="busy.*smaller file"):
+    with pytest.raises(QuizlyError, match="too long"):
         llm._call("s", "p" * 20_000)
 
 

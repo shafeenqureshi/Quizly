@@ -1,6 +1,6 @@
 # Quizly
 
-Study app: upload notes or textbooks, get summaries, flashcards, quizzes and grounded Q&A. Streamlit + Gemini API (free tier), Python 3.11+.
+Study app: upload notes or textbooks, get summaries, flashcards, quizzes and grounded Q&A. Streamlit + Groq API (free plan), Python 3.11+.
 
 This project is spec-driven. Read in this order before changing code:
 

@@ -9,7 +9,7 @@ state = st.session_state
 
 
 def run(work, *args):
-    """Runs a Gemini call with a spinner; shows problems in plain words."""
+    """Runs an AI call with a spinner; shows problems in plain words."""
     try:
         with st.spinner("Working on it..."):
             return work(*args)
@@ -24,7 +24,7 @@ def source(number, quote=None):
 
 with st.sidebar:
     st.title("📚 Quizly")
-    agreed = st.checkbox("I understand that my file's text is sent to Google Gemini, which may use it to improve its products, or to Groq as a backup.")
+    agreed = st.checkbox("I understand that my file's text is sent to Groq, an online AI service.")
     files = st.file_uploader("Notes or textbook", type=list(config.FILE_TYPES), accept_multiple_files=True, disabled=not agreed)
     language = st.selectbox("Language", ["the language of the material", "English", "Urdu", "Roman Urdu"])
 

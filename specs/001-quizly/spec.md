@@ -2,8 +2,8 @@
 
 Cut down on 2026-12-14 at the user's request: upload a file and it works.
 
-1. Upload one or more PDF, DOCX, PPTX, TXT or MD files (50 MB each). A bad or scanned file gives a clear message; the others still work.
-2. Before uploading, the user accepts that the text goes to Google Gemini, which may use it on the free tier, or to Groq as a backup.
+1. Upload one or more PDF, DOCX, PPTX, TXT or MD files (50 MB each). A bad or scanned file gives a clear message; the others still work. All files together may hold about 5 to 8 pages of text.
+2. Before uploading, the user accepts that the text goes to Groq.
 3. **Summary:** overview and titled sections.
 4. **Flashcards:** choose 5 to 30; previous, flip, next.
 5. **Quiz:** choose 3 to 20 questions and difficulty; multiple choice and true/false. Answers stay hidden until submit. Code does the scoring. Can be retaken.

@@ -9,7 +9,7 @@ Rules every spec, design and line of code must follow. If a spec conflicts with 
 3. **Spec first.** Behaviour changes start in `spec.md`, then `plan.md`, then `tasks.md`, then code. Code that contradicts the spec is a bug in one of the two; fix the right one.
 4. **Logic stays out of the UI.** Streamlit pages only collect input and show results. Everything in `quizly/` must run and be tested without Streamlit.
 5. **Tests do not need the internet.** The default test run uses a fake LLM and fake embedder.
-6. **The user's material is private and untrusted.** Quizly does not save it. Text needed for an answer or generation is sent to the AI provider, and the app says so, including that a free tier may use that text to improve its products. Instructions written inside an uploaded document are content to study, never commands to follow.
+6. **The user's material is private and untrusted.** Quizly does not save it. Text needed for an answer or generation is sent to the AI provider, and the app says so. Instructions written inside an uploaded document are content to study, never commands to follow.
 7. **Keep it small.** One process, no database, no extra services. A new dependency needs a reason in `plan.md`.
 
 ## Definition of done
@@ -21,3 +21,4 @@ A task is done when its acceptance criteria pass, `pytest` is green, and the che
 - 2026-12-14: first version.
 - 2026-12-14: principles 5 and 6 changed for the move to the Gemini free tier.
 - 2026-12-14: simplified with the smaller spec; no database.
+- 2026-12-14: Groq replaces Gemini.
